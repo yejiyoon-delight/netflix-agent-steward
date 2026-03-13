@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Netflix × Delight AI — The Future of Subscriber Experience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --dark: #141414;
+  --bg-card: #1C1C1C;
+  --red: #E50914;
+  --red-light: #FF3040;
+  --red-dim: rgba(229,9,20,0.12);
+  --red-glow: rgba(229,9,20,0.06);
+  --amber: #FFBA2E;
+  --amber-dim: rgba(255,186,46,0.1);
+  --white: #FFFFFF;
+  --text-dim: rgba(255,255,255,0.72);
+  --text-muted: rgba(255,255,255,0.42);
+  --border: rgba(255,255,255,0.08);
+  --border-red: rgba(229,9,20,0.25);
+  --font-display: 'Lora', Georgia, serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --title-size: clamp(2.8rem, 6vw, 5rem);
+  --h2-size: clamp(1.8rem, 3.5vw, 3rem);
+  --h3-size: clamp(1.2rem, 2vw, 1.6rem);
+  --body-size: clamp(0.95rem, 1.4vw, 1.2rem);
+  --small-size: clamp(0.85rem, 1.1vw, 1rem);
+  --tiny-size: clamp(0.75rem, 0.95vw, 0.88rem);
+  --label-size: clamp(0.65rem, 0.8vw, 0.78rem);
+  --pad: clamp(48px, 8vw, 100px) clamp(36px, 7vw, 100px);
+  --gap: clamp(16px, 2.5vw, 32px);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur: 0.7s;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { height: 100%; scroll-snap-type: y mandatory; scroll-behavior: smooth; overflow-x: hidden; }
+body { font-family: var(--font-body); background: var(--dark); color: var(--white); height: 100%; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+/* ── Slides ── */
+.slide { width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: center; position: relative; padding: var(--pad); }
+.slide-content { flex: 1; display: flex; flex-direction: column; justify-content: center; max-height: 100%; overflow: hidden; }
+.s-dark { background: var(--dark); color: var(--white); }
+.s-red { background: var(--red); color: var(--white); }
+.s-card { background: var(--bg-card); color: var(--white); }
+
+/* ── UI Chrome ── */
+.progress-bar { position: fixed; top: 0; left: 0; height: 2px; background: var(--red); width: 0%; z-index: 100; transition: width 0.3s ease; }
+.nav-dots { position: fixed; right: clamp(12px,2vw,24px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 8px; z-index: 100; }
+.nav-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.2); border: none; cursor: pointer; transition: all 0.3s ease; padding: 0; }
+.nav-dot.active { background: var(--red); transform: scale(1.6); }
+.keyboard-hint { position: fixed; bottom: clamp(12px,2vh,20px); right: clamp(12px,2vw,24px); font-size: var(--tiny-size); color: rgba(255,255,255,0.2); z-index: 100; }
+.key { display: inline-block; border: 1px solid rgba(255,255,255,0.15); border-radius: 3px; padding: 0 4px; font-size: 0.7em; line-height: 1.6; }
+
+/* ── Typography ── */
+h1 { font-family: var(--font-display); font-size: var(--title-size); font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; }
+h2 { font-family: var(--font-display); font-size: var(--h2-size); font-weight: 600; line-height: 1.12; letter-spacing: -0.02em; }
+h3 { font-family: var(--font-display); font-size: var(--h3-size); font-weight: 500; line-height: 1.25; }
+p, li { font-family: var(--font-body); font-size: var(--body-size); line-height: 1.7; color: var(--text-dim); }
+.label { font-family: var(--font-body); font-size: var(--label-size); font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--amber); }
+.s-red .label { color: rgba(255,255,255,0.8); }
+.line { width: 48px; height: 3px; border-radius: 2px; margin-bottom: 12px; background: var(--red); }
+.narrative { font-family: var(--font-display); font-size: clamp(2rem,4vw,3.2rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; max-width: 750px; color: rgba(255,255,255,0.82); }
+.narrative strong { color: var(--white); }
+
+/* ── Animate in ── */
+.fi { opacity: 0; transform: translateY(24px); transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease); }
+.slide.visible .fi { opacity: 1; transform: translateY(0); }
+.d1{transition-delay:.05s}.d2{transition-delay:.15s}.d3{transition-delay:.25s}.d4{transition-delay:.35s}.d5{transition-delay:.45s}.d6{transition-delay:.55s}.d7{transition-delay:.65s}.d8{transition-delay:.75s}
+
+/* ── Grid ── */
+.g { display: grid; gap: var(--gap); }
+.g2 { grid-template-columns: repeat(2,1fr); }
+.g3 { grid-template-columns: repeat(3,1fr); }
+.g4 { grid-template-columns: repeat(4,1fr); }
+
+/* ── Cards ── */
+.card { background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 16px; padding: clamp(16px,2.5vw,28px) clamp(16px,2.5vw,24px); }
+.card-red { background: var(--red-dim); border: 1px solid var(--border-red); border-radius: 16px; padding: clamp(16px,2.5vw,28px) clamp(16px,2.5vw,24px); }
+.card-amber { background: var(--amber-dim); border: 1px solid rgba(255,186,46,0.2); border-radius: 16px; padding: clamp(16px,2.5vw,28px) clamp(16px,2.5vw,24px); }
+
+/* ── Section Break ── */
+.section-break .slide-content { align-items: flex-start; gap: clamp(6px,1vh,12px); }
+.section-break h2 { font-size: clamp(2rem,4vw,3.5rem); max-width: 700px; }
+.section-desc { font-size: clamp(0.95rem,1.62vw,1.24rem); color: rgba(255,255,255,0.72); max-width: 500px; }
+.section-number { font-family: var(--font-body); font-size: var(--label-size); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); }
+
+/* ── Title Slide ── */
+.title-slide .slide-content { align-items: flex-start; gap: clamp(8px,1.5vh,16px); }
+.title-badge { display: inline-block; font-family: var(--font-body); font-size: var(--label-size); font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--amber); border: 1px solid rgba(255,186,46,0.3); padding: 4px 12px; border-radius: 4px; }
+.subtitle { font-family: var(--font-body); font-size: clamp(0.97rem,1.73vw,1.3rem); color: rgba(255,255,255,0.72); max-width: 600px; }
+
+/* ── Netflix logo wordmark ── */
+.nf-logo { font-family: var(--font-body); font-weight: 700; letter-spacing: 0.12em; color: var(--red); font-size: clamp(0.7rem,1vw,0.85rem); text-transform: uppercase; }
+.logo-small { position: absolute; bottom: clamp(16px,2.5vh,24px); left: clamp(36px,7vw,100px); }
+
+/* ── Gap Diagram ── */
+.gap-diagram { width: 100%; }
+.gap-panel { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 16px; padding: clamp(20px,3vw,32px); }
+.gap-panel.steward { border-color: var(--border-red); background: var(--red-dim); }
+.gap-panel-label { font-size: var(--label-size); font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: clamp(14px,2vw,22px); }
+.gap-flow { display: flex; align-items: center; justify-content: center; gap: clamp(6px,1.2vw,12px); flex-wrap: nowrap; }
+.gap-node { background: rgba(255,255,255,0.07); border: 1px solid var(--border); border-radius: 10px; padding: clamp(8px,1.2vw,14px) clamp(10px,1.5vw,18px); font-family: var(--font-display); font-size: var(--small-size); font-weight: 500; color: var(--white); text-align: center; line-height: 1.3; }
+.gap-node-dim { display: block; font-family: var(--font-body); font-size: var(--tiny-size); color: var(--text-muted); font-style: normal; font-weight: 400; margin-top: 2px; }
+.gap-node-green { border-color: rgba(229,9,20,0.3) !important; }
+.gap-arrow { font-size: 1.2rem; color: rgba(255,255,255,0.3); }
+.gap-arrow-bidir { font-size: 1.2rem; color: rgba(255,255,255,0.3); }
+.gap-barrier { background: rgba(229,9,20,0.15); border: 1px solid rgba(229,9,20,0.35); border-radius: 10px; padding: clamp(8px,1.2vw,14px) clamp(10px,1.5vw,18px); font-family: var(--font-body); font-size: var(--small-size); font-weight: 600; color: var(--red); text-align: center; }
+.gap-caption { font-size: var(--small-size); color: var(--text-muted); text-align: center; line-height: 1.6; margin-top: clamp(14px,2vw,24px); }
+.gap-hub { background: var(--red); border-radius: 50%; width: clamp(70px,10vw,90px); height: clamp(70px,10vw,90px); display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--font-display); font-size: var(--small-size); font-weight: 600; color: var(--white); flex-shrink: 0; }
+.gap-hub-label { font-family: var(--font-body); font-size: clamp(7px,0.7vw,9px); text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.8); }
+.gap-dri-label { font-family: var(--font-body); font-size: clamp(7px,0.7vw,9px); background: rgba(255,255,255,0.2); padding: 1px 6px; border-radius: 3px; margin-top: 2px; }
+.gap-connector { position: relative; height: 3px; flex: 1; min-width: 20px; }
+.gap-connector-bg { position: absolute; inset: 0; background: rgba(255,255,255,0.06); border-radius: 2px; }
+.gap-connector-fill { position: absolute; top: 0; left: 0; height: 100%; width: 0%; border-radius: 2px; background: var(--red); }
+@keyframes gc-flow { from{width:0%} to{width:100%} }
+.gc-d1 { animation: gc-flow 1.2s var(--ease) 0.3s both; }
+.gc-d2 { animation: gc-flow 1.2s var(--ease) 0.8s both; }
+.gc-d3 { animation: gc-flow 1.2s var(--ease) 1.3s both; }
+.gc-d4 { animation: gc-flow 1.2s var(--ease) 1.8s both; }
+.gap-particle { position: absolute; top: 50%; width: 6px; height: 6px; border-radius: 50%; background: var(--red); transform: translateY(-50%); }
+@keyframes gp-right { from{left:-4px;opacity:0} 10%{opacity:1} 90%{opacity:1} to{left:calc(100% + 4px);opacity:0} }
+@keyframes gp-left  { from{left:calc(100% + 4px);opacity:0} 10%{opacity:1} 90%{opacity:1} to{left:-4px;opacity:0} }
+.gp-r1 { animation: gp-right 2s ease-in-out 0.8s infinite; }
+.gp-r2 { animation: gp-right 2s ease-in-out 1.4s infinite; }
+.gp-r3 { animation: gp-right 2s ease-in-out 1.8s infinite; }
+.gp-r4 { animation: gp-right 2s ease-in-out 2.2s infinite; }
+.gp-l1 { animation: gp-left 2s ease-in-out 2.0s infinite; }
+@keyframes node-pulse { 0%,100%{box-shadow:0 0 0 0 rgba(229,9,20,0)} 50%{box-shadow:0 0 0 6px rgba(229,9,20,0.18)} }
+
+/* ── Orchestration Animation ── */
+.orch-animation { display: grid; grid-template-columns: 1fr auto 1fr; gap: clamp(12px,2vw,20px); align-items: start; margin-top: clamp(12px,2vw,20px); flex: 1; min-height: 0; }
+.orch-customer { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 12px; display: flex; flex-direction: column; overflow: hidden; height: 100%; }
+.orch-customer-header { padding: clamp(8px,1.2vw,12px) clamp(10px,1.5vw,16px); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px; font-size: var(--small-size); font-weight: 600; color: var(--white); background: rgba(255,255,255,0.03); }
+.orch-customer-body { flex: 1; padding: clamp(8px,1.2vw,12px) clamp(10px,1.5vw,16px); display: flex; flex-direction: column; gap: 8px; overflow: hidden; min-height: 0; }
+.orch-calm-label { padding: 8px 16px; font-size: var(--tiny-size); text-align: center; color: var(--text-muted); font-style: italic; border-top: 1px solid var(--border); }
+.orch-hub-wrap { position: relative; width: clamp(80px,12vw,110px); display: flex; align-items: center; justify-content: center; flex-shrink: 0; align-self: center; }
+.orch-ring { position: absolute; border-radius: 50%; border: 1px solid rgba(229,9,20,0.15); }
+.orch-ring-1 { width: clamp(80px,12vw,110px); height: clamp(80px,12vw,110px); animation: ring-pulse 3s ease-in-out infinite; }
+.orch-ring-2 { width: clamp(60px,9vw,84px);  height: clamp(60px,9vw,84px);  animation: ring-pulse 3s ease-in-out 0.5s infinite; border-color: rgba(229,9,20,0.22); }
+.orch-ring-3 { width: clamp(44px,6.5vw,62px); height: clamp(44px,6.5vw,62px); animation: ring-pulse 3s ease-in-out 1s infinite; border-color: rgba(229,9,20,0.3); }
+@keyframes ring-pulse { 0%,100%{transform:scale(1);opacity:0.6} 50%{transform:scale(1.08);opacity:1} }
+.orch-hub-core { position: relative; z-index: 2; width: clamp(50px,7.5vw,70px); height: clamp(50px,7.5vw,70px); border-radius: 50%; background: var(--red); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.hub-name { font-family: var(--font-display); font-size: clamp(0.75rem,1.2vw,0.95rem); font-weight: 700; color: var(--white); }
+.hub-mode { font-size: clamp(0.5rem,0.7vw,0.6rem); text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.8); }
+.data-particle { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: var(--red); }
+.orch-channels { display: flex; flex-direction: column; gap: clamp(6px,1vw,10px); height: 100%; }
+.orch-channel { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; flex: 1; display: flex; flex-direction: column; }
+.orch-channel-header { display: flex; align-items: center; gap: 6px; padding: clamp(5px,0.8vw,8px) clamp(8px,1.2vw,12px); background: rgba(255,255,255,0.03); border-bottom: 1px solid var(--border); }
+.orch-channel-badge { font-size: var(--tiny-size); font-weight: 700; padding: 2px 6px; border-radius: 4px; }
+.orch-channel-badge.system  { background: rgba(100,100,255,0.15); color: #9999ff; }
+.orch-channel-badge.payment { background: rgba(255,186,46,0.15); color: var(--amber); }
+.orch-channel-badge.account { background: rgba(50,200,100,0.15); color: #50c878; }
+.orch-channel-badge.chat    { background: rgba(229,9,20,0.15); color: var(--red-light); }
+.orch-channel-who { font-size: var(--tiny-size); font-weight: 600; color: var(--text-dim); flex: 1; }
+.orch-channel-status { font-size: var(--tiny-size); font-weight: 700; color: var(--text-muted); }
+.orch-channel-status.ok { color: #50c878; }
+.orch-channel-preview { flex: 1; padding: clamp(5px,0.8vw,8px) clamp(8px,1.2vw,12px); font-size: clamp(9px,0.85vw,11px); color: var(--text-muted); line-height: 1.5; }
+.dri-callout { background: rgba(229,9,20,0.1); border: 1px solid rgba(229,9,20,0.25); border-radius: 10px; padding: clamp(10px,1.5vw,16px) clamp(16px,2.5vw,24px); font-size: var(--small-size); font-weight: 500; color: var(--white); text-align: center; margin-top: clamp(10px,1.5vw,16px); opacity: 0; transition: opacity 0.5s ease; }
+.dri-callout.visible { opacity: 1; }
+
+/* ── Access Gate ── */
+.access-gate { position: fixed; inset: 0; z-index: 9999; background: var(--dark); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; }
+.access-gate.hidden { display: none; }
+.gate-nf { font-family: var(--font-body); font-size: clamp(1.6rem,3vw,2.2rem); font-weight: 900; letter-spacing: 0.1em; color: var(--red); text-transform: uppercase; }
+.gate-label { font-size: var(--label-size); font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted); }
+.gate-input { background: rgba(255,255,255,0.06); border: 1px solid var(--border); border-radius: 8px; color: var(--white); font-family: var(--font-body); font-size: 1.2rem; font-weight: 500; letter-spacing: 0.3em; text-align: center; padding: 12px 24px; width: 200px; outline: none; transition: border 0.2s; }
+.gate-input:focus { border-color: var(--red); }
+.gate-input.error { border-color: var(--red); animation: shake 0.3s ease; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
+.presentation-wrap { opacity: 0; pointer-events: none; }
+.presentation-wrap.unlocked { opacity: 1; pointer-events: all; }
+</style>
+</head>
+<body>
+
+<!-- ── Access Gate ── -->
+<div class="access-gate" id="accessGate">
+  <div class="gate-nf">NETFLIX</div>
+  <div class="gate-label">Enter access code to continue</div>
+  <input type="text" id="accessCode" class="gate-input" autocomplete="off" autofocus spellcheck="false" placeholder="- - - -">
+</div>
+
+<!-- ── Presentation ── -->
+<div class="presentation-wrap" id="presentationWrap">
+<div class="progress-bar" id="progress"></div>
+<nav class="nav-dots" id="navDots"></nav>
+<div class="keyboard-hint"><span class="key">↑</span><span class="key">↓</span> navigate</div>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 0 — TITLE
+     ════════════════════════════════════════════ -->
+<section class="slide s-dark title-slide" data-slide="0">
+  <div class="slide-content">
+    <span class="title-badge fi d1">Delight AI × Netflix</span>
+    <h1 class="fi d2" style="max-width:760px;margin-top:clamp(12px,2vh,20px);">The Future of<br>Subscriber Experience</h1>
+    <p class="subtitle fi d3" style="margin-top:clamp(12px,2vh,20px);">For You Conversations. Agent Steward. One Platform.</p>
+    <div class="fi d4" style="margin-top:clamp(20px,4vh,40px);display:flex;align-items:center;gap:16px;">
+      <div style="width:32px;height:2px;background:var(--red);border-radius:2px;"></div>
+      <span style="font-size:var(--label-size);font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:var(--text-muted);">March 2026</span>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 1 — AGENDA
+     ════════════════════════════════════════════ -->
+<section class="slide s-dark" data-slide="1">
+  <div class="slide-content">
+    <div class="line fi d1"></div>
+    <span class="label fi d1">Today's Agenda</span>
+    <h2 class="fi d2" style="margin-bottom:clamp(20px,3.5vw,36px);">Two capabilities. One platform.</h2>
+    <div class="g g2 fi d3" style="gap:clamp(16px,2.5vw,28px);align-items:start;">
+      <div class="card-red" style="display:flex;flex-direction:column;gap:10px;">
+        <span style="font-size:var(--label-size);font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:0.12em;">Section 01</span>
+        <h3 style="color:var(--white);">For You Conversations</h3>
+        <p style="font-size:var(--small-size);">Proactive, memory-powered outreach that treats every subscriber as an audience of one.</p>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:5px;margin-top:4px;">
+          <li style="font-size:var(--tiny-size);color:var(--text-muted);display:flex;align-items:flex-start;gap:6px;"><span style="color:var(--red);">›</span> Meet Aria — your subscriber concierge</li>
+          <li style="font-size:var(--tiny-size);color:var(--text-muted);display:flex;align-items:flex-start;gap:6px;"><span style="color:var(--red);">›</span> How memory works</li>
+          <li style="font-size:var(--tiny-size);color:var(--text-muted);display:flex;align-items:flex-start;gap:6px;"><span style="color:var(--red);">›</span> Full subscriber lifecycle</li>
+        </ul>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+        <span style="font-size:var(--label-size);font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:0.12em;">Section 02</span>
+        <h3 style="color:var(--white);">Agent Steward</h3>
+        <p style="font-size:var(--small-size);">AI that owns complex subscriber issues end-to-end — no handoffs, one thread, fully resolved.</p>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:5px;margin-top:4px;">
+          <li style="font-size:var(--tiny-size);color:var(--text-muted);display:flex;align-items:flex-start;gap:6px;"><span style="color:var(--red);">›</span> The resolution gap today</li>
+          <li style="font-size:var(--tiny-size);color:var(--text-muted);display:flex;align-items:flex-start;gap:6px;"><span style="color:var(--red);">›</span> Steward in action</li>
+          <li style="font-size:var(--tiny-size);color:var(--text-muted);display:flex;align-items:flex-start;gap:6px;"><span style="color:var(--red);">›</span> The path to full autonomy</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 2 — THE OPPORTUNITY
+     ════════════════════════════════════════════ -->
+<section class="slide s-dark" data-slide="2">
+  <div class="slide-content">
+    <div class="line fi d1"></div>
+    <span class="label fi d1">The Opportunity</span>
+    <h2 class="fi d2" style="max-width:640px;">Netflix's AI pilot is live.<br>Now make it unforgettable.</h2>
+    <div class="g g3 fi d3" style="margin-top:clamp(20px,3.5vw,36px);align-items:start;">
+      <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+        <div style="font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;font-family:var(--font-display);color:var(--red);line-height:1;">Pilot</div>
+        <div style="font-size:var(--small-size);font-weight:600;color:var(--white);">Cells 2 &amp; 3 Active</div>
+        <p style="font-size:var(--tiny-size);">Direct GenAI and lobby+GenAI running since Feb 2026 across English, Spanish &amp; Korean.</p>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+        <div style="font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;font-family:var(--font-display);color:var(--red);line-height:1;">Reactive</div>
+        <div style="font-size:var(--small-size);font-weight:600;color:var(--white);">Current AI Mode</div>
+        <p style="font-size:var(--tiny-size);">Today's AI waits to be asked. It answers tickets. It doesn't anticipate, personalize, or resolve end-to-end.</p>
+      </div>
+      <div class="card-red" style="display:flex;flex-direction:column;gap:8px;">
+        <div style="font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;font-family:var(--font-display);color:var(--white);line-height:1;">Proactive</div>
+        <div style="font-size:var(--small-size);font-weight:600;color:var(--white);">What's Next</div>
+        <p style="font-size:var(--tiny-size);">An AI that knows your viewing patterns, reaches out first, and owns every issue — billing to buffering — start to finish.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SECTION 1: FOR YOU CONVERSATIONS
+     ════════════════════════════════════════════ -->
+
+<!-- SLIDE 3 — SECTION BREAK FYC -->
+<section class="slide s-dark section-break" data-slide="3">
+  <div class="slide-content">
+    <span class="section-number fi d1">Section 01</span>
+    <h2 class="fi d2">For You Conversations</h2>
+    <p class="section-desc fi d3">The concierge that knows every subscriber.</p>
+    <div class="fi d4" style="width:48px;height:2px;background:var(--red);margin-top:clamp(16px,3vh,28px);"></div>
+  </div>
+</section>
+
+<!-- SLIDE 4 — MEET ARIA -->
+<section class="slide s-dark" data-slide="4">
+  <div class="slide-content">
+    <div class="line fi d1"></div>
+    <span class="label fi d1">Meet Aria &mdash; Your Subscriber Concierge</span>
+    <h2 class="fi d2" style="margin-bottom:16px;">Every message is powered by memory</h2>
+    <div class="g g3 fi d3" style="align-items:start;">
+
+      <!-- Alex — re-engagement -->
+      <div style="background:#1A1A1A;border-radius:14px;overflow:hidden;border:1px solid var(--border);">
+        <div style="padding:8px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:6px;">
+          <div style="width:6px;height:6px;border-radius:50%;background:var(--red);"></div>
+          <span style="font-size:11px;font-weight:600;color:var(--white);">Alex M.</span>
+          <span style="font-size:9px;color:var(--text-muted);margin-left:auto;">Premium Plan</span>
+        </div>
+        <div style="padding:12px 14px;display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;align-items:center;gap:5px;"><div style="width:5px;height:5px;border-radius:50%;background:var(--red);"></div><span style="font-size:10px;font-weight:600;color:var(--text-muted);">Aria</span></div>
+          <div style="background:rgba(255,255,255,0.06);border-radius:12px 12px 12px 4px;padding:10px 12px;font-size:clamp(11px,1.1vw,13px);line-height:1.5;color:var(--white);">You paused <strong style="color:var(--red);">The Night Agent S2</strong> at Episode 5 last week. Episode 6 is 44 min &mdash; perfect for tonight. Want to continue?</div>
+          <div style="display:flex;justify-content:flex-end;">
+            <div style="background:var(--red);color:var(--white);border-radius:12px 12px 4px 12px;padding:6px 12px;font-size:11px;font-weight:500;">Yes, pick up there!</div>
+          </div>
+        </div>
+        <div style="padding:6px 14px 10px;display:flex;flex-wrap:wrap;gap:4px;">
+          <span style="font-size:7px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--amber);padding:2px 7px;background:rgba(255,186,46,0.08);border-radius:3px;">Watch Progress</span>
+          <span style="font-size:7px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--amber);padding:2px 7px;background:rgba(255,186,46,0.08);border-radius:3px;">View Time Signal</span>
+          <span style="font-size:7px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--amber);padding:2px 7px;background:rgba(255,186,46,0.08);border-radius:3px;">Returning Viewer</span>
+        </div>
+      </div>
+
+      <!-- Sofia — discovery -->
+      <div class="fi d4" style="background:#1A1A1A;border-radius:14px;overflow:hidden;border:1px solid var(--border);">
+        <div style="padding:8px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:6px;">
+          <div style="width:6px;height:6px;border-radius:50%;background:var(--red);"></div>
+          <span style="font-size:11px;font-weight:600;color:var(--white);">Sofia R.</span>
+          <span style="font-size:9px;color:var(--text-muted);margin-left:auto;">Standard Plan</span>
+        </div>
+        <div style="padding:12px 14px;display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;align-items:center;gap:5px;"><div style="width:5px;height:5px;border-radius:50%;background:var(--red);"></div><span style="font-size:10px;font-weight:600;color:var(--text-muted);">Aria</span></div>
+          <div style="background:rgba(255,255,255,0.06);border-radius:12px 12px 12px 4px;padding:10px 12px;font-size:clamp(11px,1.1vw,13px);line-height:1.5;color:var(--white);">You finished 3 true crime docs this month. <strong style="color:var(--red);">American Nightmare</strong> has a 97% match &mdash; only 3 episodes. Perfect for tonight.</div>
+          <div style="display:flex;justify-content:flex-end;">
+            <div style="background:var(--red);color:var(--white);border-radius:12px 12px 4px 12px;padding:6px 12px;font-size:11px;font-weight:500;">Start watching!</div>
+          </div>
+        </div>
+        <div style="padding:6px 14px 10px;display:flex;flex-wrap:wrap;gap:4px;">
+          <span style="font-size:7px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--amber);padding:2px 7px;background:rgba(255,186,46,0.08);border-radius:3px;">Genre Pattern</span>
+          <span style="font-size:7px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--amber);padding:2px 7px;background:rgba(255,186,46,0.08);border-radius:3px;">Watch Pace</span>
+          <span style="font-size:7px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--amber);padding:2px 7px;background:rgba(255,186,46,0.08);border-radius:3px;">Content Match Score</span>
+        </div>
+      </div>
+
+      <!-- Marcus — plan upsell -->
+      <div class="fi d5" style="background:#1A1A1A;border-radius:14px;overflow:hidden;border:1px solid var(--border);">
+        <div style="padding:8px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:6px;">
+          <div style="width:6px;height:6px;border-radius:50%;background:var(--red);"></div>
+          <span style="font-size:11px;font-weight:600;color:var(--white);">Marcus T.</span>
+          <span style="font-size:9px;color:var(--text-muted);margin-left:auto;">Member since 2020</span>
+        </div>
+        <div style="padding:12px 14px;display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;align-items:center;gap:5px;"><div style="width:5px;height:5px;border-radius:50%;background:var(--red);"></div><span style="font-size:10px;font-weight:600;color:var(--text-muted);">Aria</span></div>
+          <div style="background:rgba(255,255,255,0.06);border-radius:12px 12px 12px 4px;padding:10px 12px;font-size:clamp(11px,1.1vw,13px);line-height:1.5;color:var(--white);">You've streamed 4K content 28 times this month on Standard HD. Upgrading to <strong style="color:var(--red);">Premium</strong> adds Dolby Atmos &mdash; and you qualify for a <strong style="color:var(--red);">$3/mo loyalty rate</strong>.</div>
+          <div style="display:flex;justify-content:flex-end;">
+            <div style="background:var(--red);color:var(--white);border-radius:12px 12px 4px 12px;padding:6px 12px;font-size:11px;font-weight:500;">Show me the deal</div>
+          </div>
+        </div>
+        <div style="padding:6px 14px 10px;display:flex;flex-wrap:wrap;gap:4px;">
+          <span style="font-size:7px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--amber);padding:2px 7px;background:rgba(255,186,46,0.08);border-radius:3px;">Stream Quality Log</span>
+          <span style="font-size:7px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--amber);padding:2px 7px;background:rgba(255,186,46,0.08);border-radius:3px;">Loyalty Eligibility</span>
+          <span style="font-size:7px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--amber);padding:2px 7px;background:rgba(255,186,46,0.08);border-radius:3px;">Upgrade Signal</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 5 — HOW MEMORY WORKS -->
+<section class="slide s-dark" data-slide="5">
+  <div class="slide-content">
+    <div class="line fi d1"></div>
+    <span class="label fi d1">How Memory Works</span>
+    <h2 class="fi d2">Every interaction teaches Aria something new</h2>
+    <div style="display:flex;gap:var(--gap);margin-top:clamp(20px,3vw,32px);align-items:stretch;" class="fi d3">
+
+      <!-- Step 1 -->
+      <div style="flex:1;display:flex;flex-direction:column;gap:12px;">
+        <span style="font-size:var(--label-size);font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:0.1em;">1. Sofia watches</span>
+        <div style="background:#1A1A1A;border-radius:14px;overflow:hidden;border:1px solid var(--border);flex:1;">
+          <div style="padding:8px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:6px;">
+            <div style="width:6px;height:6px;border-radius:50%;background:var(--red);"></div>
+            <span style="font-size:11px;font-weight:600;color:var(--white);">Sofia R.</span>
+          </div>
+          <div style="padding:12px 14px;display:flex;flex-direction:column;gap:8px;">
+            <div style="align-self:flex-end;background:rgba(229,9,20,0.2);color:var(--white);border-radius:12px 12px 4px 12px;padding:8px 12px;font-size:12px;max-width:85%;">I love true crime but only short series — I never finish long ones.</div>
+            <div style="align-self:flex-start;display:flex;flex-direction:column;gap:2px;max-width:85%;">
+              <div style="display:flex;align-items:center;gap:4px;"><div style="width:5px;height:5px;border-radius:50%;background:var(--red);"></div><span style="font-size:10px;color:var(--text-muted);font-weight:600;">Aria</span></div>
+              <div style="background:rgba(255,255,255,0.06);border-radius:12px 12px 12px 4px;padding:8px 12px;font-size:12px;color:var(--white);">Got it! I'll keep that in mind. Here are true crime series under 5 episodes.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Arrow -->
+      <div style="display:flex;align-items:center;flex-shrink:0;padding-top:28px;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+          <span style="font-size:1.4rem;color:var(--red);">→</span>
+          <span style="font-size:var(--tiny-size);color:var(--text-muted);text-align:center;max-width:80px;">Signals captured</span>
+        </div>
+      </div>
+
+      <!-- Step 2: Memory stored -->
+      <div style="flex:1;display:flex;flex-direction:column;gap:12px;">
+        <span style="font-size:var(--label-size);font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:0.1em;">2. Memory stored</span>
+        <div style="background:#1A1A1A;border-radius:14px;padding:14px 16px;border:1px solid var(--border);flex:1;display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <span style="font-size:var(--tiny-size);font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:0.08em;">New signals</span>
+            <div style="display:flex;flex-wrap:wrap;gap:4px;">
+              <span style="font-size:10px;font-weight:600;padding:3px 8px;border-radius:4px;background:rgba(255,186,46,0.08);border:1px solid rgba(255,186,46,0.15);color:var(--amber);">Genre: True Crime</span>
+              <span style="font-size:10px;font-weight:600;padding:3px 8px;border-radius:4px;background:rgba(255,186,46,0.08);border:1px solid rgba(255,186,46,0.15);color:var(--amber);">Pref: Short series</span>
+              <span style="font-size:10px;font-weight:600;padding:3px 8px;border-radius:4px;background:rgba(255,186,46,0.08);border:1px solid rgba(255,186,46,0.15);color:var(--amber);">Avg session: 52 min</span>
+              <span style="font-size:10px;font-weight:600;padding:3px 8px;border-radius:4px;background:rgba(255,186,46,0.08);border:1px solid rgba(255,186,46,0.15);color:var(--amber);">Completion rate: 88%</span>
+            </div>
+          </div>
+          <div style="height:1px;background:var(--border);"></div>
+          <p style="font-size:var(--tiny-size);color:var(--text-muted);">Preferences stored to subscriber profile and used to rank future recommendations in real time.</p>
+        </div>
+      </div>
+
+      <!-- Arrow -->
+      <div style="display:flex;align-items:center;flex-shrink:0;padding-top:28px;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+          <span style="font-size:1.4rem;color:var(--red);">→</span>
+          <span style="font-size:var(--tiny-size);color:var(--text-muted);text-align:center;max-width:80px;">Next visit</span>
+        </div>
+      </div>
+
+      <!-- Step 3: Personalized -->
+      <div style="flex:1;display:flex;flex-direction:column;gap:12px;">
+        <span style="font-size:var(--label-size);font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:0.1em;">3. Next visit personalized</span>
+        <div style="background:#1A1A1A;border-radius:14px;overflow:hidden;border:1px solid var(--border);flex:1;">
+          <div style="padding:8px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:6px;">
+            <div style="width:6px;height:6px;border-radius:50%;background:var(--red);"></div>
+            <span style="font-size:11px;font-weight:600;color:var(--white);">Sofia R. &mdash; next week</span>
+          </div>
+          <div style="padding:12px 14px;display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;align-items:center;gap:4px;"><div style="width:5px;height:5px;border-radius:50%;background:var(--red);"></div><span style="font-size:10px;color:var(--text-muted);font-weight:600;">Aria</span></div>
+            <div style="background:rgba(255,255,255,0.06);border-radius:12px 12px 12px 4px;padding:8px 12px;font-size:12px;color:var(--white);">Hey Sofia! <strong style="color:var(--red);">American Nightmare</strong> just dropped &mdash; 3 true crime episodes. 97% match for you.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 6 — SUBSCRIBER LIFECYCLE -->
+<section class="slide s-dark" data-slide="6">
+  <div class="slide-content">
+    <div class="line fi d1"></div>
+    <span class="label fi d1">Aria Across the Subscriber Lifecycle</span>
+    <h2 class="fi d2">One concierge. Every moment.</h2>
+    <div class="fi d3" style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:20px;padding:clamp(20px,3vw,32px);margin-top:16px;">
+      <div style="display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.5vw,16px);margin-bottom:clamp(16px,2.5vw,28px);position:relative;">
+        <div style="position:absolute;top:clamp(-16px,-2.5vw,-24px);left:50%;transform:translateX(-50%);width:80%;height:clamp(12px,2vw,20px);border:2px solid var(--red);border-bottom:none;border-radius:12px 12px 0 0;opacity:0.25;"></div>
+        <div style="position:absolute;top:clamp(-4px,-0.5vw,-6px);left:calc(10% + 2px);width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid var(--red);opacity:0.35;"></div>
+        <div style="flex:1;background:var(--dark);border:2px solid var(--red);border-radius:12px;padding:clamp(10px,1.5vw,16px) clamp(12px,2vw,20px);text-align:center;">
+          <span style="font-family:var(--font-display);font-size:clamp(0.9rem,1.5vw,1.2rem);font-weight:600;color:var(--red);">BEFORE THEY WATCH</span>
+        </div>
+        <span style="color:var(--red);font-size:clamp(0.9rem,1.5vw,1.2rem);opacity:0.5;">&rarr;</span>
+        <div style="flex:1;background:var(--dark);border:2px solid var(--red);border-radius:12px;padding:clamp(10px,1.5vw,16px) clamp(12px,2vw,20px);text-align:center;">
+          <span style="font-family:var(--font-display);font-size:clamp(0.9rem,1.5vw,1.2rem);font-weight:600;color:var(--red);">WHILE THEY WATCH</span>
+        </div>
+        <span style="color:var(--red);font-size:clamp(0.9rem,1.5vw,1.2rem);opacity:0.5;">&rarr;</span>
+        <div style="flex:1;background:var(--dark);border:2px solid var(--red);border-radius:12px;padding:clamp(10px,1.5vw,16px) clamp(12px,2vw,20px);text-align:center;">
+          <span style="font-family:var(--font-display);font-size:clamp(0.9rem,1.5vw,1.2rem);font-weight:600;color:var(--red);">AFTER THEY WATCH</span>
+        </div>
+      </div>
+      <div class="g g3">
+        <div class="fi d4">
+          <h3 style="color:var(--white);font-size:var(--small-size);margin-bottom:8px;">Discovery &amp; Anticipation</h3>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;">
+            <li style="font-size:var(--small-size);color:rgba(255,255,255,0.5);display:flex;align-items:flex-start;gap:6px;"><span style="color:var(--red);">•</span> New episode &amp; season alerts</li>
+            <li style="font-size:var(--small-size);color:rgba(255,255,255,0.5);display:flex;align-items:flex-start;gap:6px;"><span style="color:var(--red);">•</span> Genre-matched picks</li>
+            <li style="font-size:var(--small-size);color:rgba(255,255,255,0.5);display:flex;align-items:flex-start;gap:6px;"><span style="color:var(--red);">•</span> Renewal &amp; trial nudges</li>
+            <li style="font-size:var(--small-size);color:rgba(255,255,255,0.5);display:flex;align-items:flex-start;gap:6px;"><span style="color:var(--red);">•</span> "Continue watching" re-engagement</li>
+          </ul>
+        </div>
+        <div class="fi d5">
+          <h3 style="color:var(--white);font-size:var(--small-size);margin-bottom:8px;">Engagement &amp; Conversion</h3>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;">
+            <li style="font-size:var(--small-size);color:rgba(255,255,255,0.5);display:flex;align-items:flex-start;gap:6px;"><span style="color:var(--red);">•</span> Quality issue detection</li>
+            <li style="font-size:var(--small-size);color:rgba(255,255,255,0.5);display:flex;align-items:flex-start;gap:6px;"><span style="color:var(--red);">•</span> Mid-watch upgrade offer</li>
+            <li style="font-size:var(--small-size);color:rgba(255,255,255,0.5);display:flex;align-items:flex-start;gap:6px;"><span style="color:var(--red);">•</span> Household plan suggestions</li>
+            <li style="font-size:var(--small-size);color:rgba(255,255,255,0.5);display:flex;align-items:flex-start;gap:6px;"><span style="color:var(--red);">•</span> Download &amp; offline reminders</li>
+          </ul>
+        </div>
+        <div class="fi d6">
+          <h3 style="color:var(--white);font-size:var(--small-size);margin-bottom:8px;">Retention &amp; Loyalty</h3>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;">
+            <li style="font-size:var(--small-size);color:rgba(255,255,255,0.5);display:flex;align-items:flex-start;gap:6px;"><span style="color:var(--red);">•</span> "What's next" recommendations</li>
+            <li style="font-size:var(--small-size);color:rgba(255,255,255,0.5);display:flex;align-items:flex-start;gap:6px;"><span style="color:var(--red);">•</span> Rating &amp; feedback prompts</li>
+            <li style="font-size:var(--small-size);color:rgba(255,255,255,0.5);display:flex;align-items:flex-start;gap:6px;"><span style="color:var(--red);">•</span> Cancellation save flow</li>
+            <li style="font-size:var(--small-size);color:rgba(255,255,255,0.5);display:flex;align-items:flex-start;gap:6px;"><span style="color:var(--red);">•</span> Plan renewal support</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SECTION 2: AGENT STEWARD
+     ════════════════════════════════════════════ -->
+
+<!-- SLIDE 7 — SECTION BREAK STEWARD -->
+<section class="slide s-dark section-break" data-slide="7">
+  <div class="slide-content">
+    <p class="narrative fi d1" style="font-size:clamp(1.19rem,2.16vw,1.62rem);color:rgba(255,255,255,0.75);max-width:600px;">Aria knows what you watch. But who fights for you when the charge looks wrong, the stream won't load, or you're about to cancel?</p>
+    <span class="section-number fi d2" style="margin-top:32px;">Section 02</span>
+    <h2 class="fi d3">Agent Steward</h2>
+    <p class="section-desc fi d4">One owner. Start to finish.</p>
+  </div>
+</section>
+
+<!-- SLIDE 8 — THE GAP TODAY -->
+<section class="slide s-dark" data-slide="8">
+  <div class="slide-content">
+    <div class="line fi d1"></div>
+    <span class="label fi d1">The Resolution Gap</span>
+    <h2 class="fi d2">Today: AI hits a wall</h2>
+    <div class="gap-diagram fi d3" style="margin-top:clamp(24px,4vw,40px);">
+      <div class="gap-panel" style="padding:clamp(24px,4vw,40px) clamp(24px,3.5vw,36px);">
+        <div class="gap-panel-label" style="color:var(--red);">Today</div>
+        <div class="gap-flow">
+          <div class="gap-node">AI</div>
+          <div class="gap-arrow-bidir">&harr;</div>
+          <div class="gap-node">Subscriber</div>
+          <div class="gap-arrow">&rarr;</div>
+          <div class="gap-barrier">The Gap</div>
+          <div class="gap-arrow">&rarr;</div>
+          <div class="gap-node">Human<br>Agent</div>
+          <div class="gap-arrow">&rarr;</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div class="gap-node" style="font-size:var(--tiny-size);padding:6px 12px;">Billing</div>
+            <div class="gap-node" style="font-size:var(--tiny-size);padding:6px 12px;">Tech Support</div>
+            <div class="gap-node" style="font-size:var(--tiny-size);padding:6px 12px;">Account Mgmt</div>
+          </div>
+          <div class="gap-arrow" style="align-self:center;">&rarr;</div>
+          <div class="gap-node">Subscriber<span class="gap-node-dim">finally gets answer</span></div>
+        </div>
+        <div class="gap-caption">When multiple teams need to be involved, AI can't coordinate &mdash; so it hands off to a human who works the case manually across systems.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 9 — WITH STEWARD -->
+<section class="slide s-dark" data-slide="9">
+  <div class="slide-content">
+    <div class="line fi d1"></div>
+    <span class="label fi d1">The Resolution Gap</span>
+    <h2 class="fi d2">With Steward: one owner, start to finish</h2>
+    <div class="gap-diagram fi d3" style="margin-top:clamp(24px,4vw,40px);">
+      <div class="gap-panel steward" style="padding:clamp(24px,4vw,40px) clamp(24px,3.5vw,36px);">
+        <div class="gap-panel-label" style="color:var(--amber);">With Agent Steward</div>
+        <div class="gap-flow">
+          <div class="gap-node">AI</div>
+          <div class="gap-connector"><div class="gap-connector-bg"></div><div class="gap-connector-fill gc-d1"></div><div class="gap-particle gp-r1"></div></div>
+          <div class="gap-node">Subscriber</div>
+          <div class="gap-connector"><div class="gap-connector-bg"></div><div class="gap-connector-fill gc-d2"></div><div class="gap-particle gp-r2"></div><div class="gap-particle gp-l1"></div></div>
+          <div class="gap-hub" style="animation:node-pulse 3s ease infinite;">
+            Aria
+            <span class="gap-hub-label">Steward</span>
+            <span class="gap-dri-label">The DRI</span>
+          </div>
+          <div class="gap-connector"><div class="gap-connector-bg"></div><div class="gap-connector-fill gc-d3"></div><div class="gap-particle gp-r3"></div><div class="gap-particle gp-r4"></div></div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div class="gap-node" style="border-color:rgba(229,9,20,0.25);font-size:var(--tiny-size);padding:6px 12px;animation:node-pulse 3s ease infinite 0.3s;">Billing</div>
+            <div class="gap-node" style="border-color:rgba(229,9,20,0.25);font-size:var(--tiny-size);padding:6px 12px;animation:node-pulse 3s ease infinite 0.8s;">Tech Support</div>
+            <div class="gap-node" style="border-color:rgba(229,9,20,0.25);font-size:var(--tiny-size);padding:6px 12px;animation:node-pulse 3s ease infinite 1.3s;">Account Mgmt</div>
+          </div>
+          <div class="gap-connector"><div class="gap-connector-bg"></div><div class="gap-connector-fill gc-d4"></div><div class="gap-particle gp-r1"></div></div>
+          <div class="gap-node gap-node-green" style="animation:node-pulse 3s ease infinite 2s;">Subscriber<span class="gap-node-dim" style="color:var(--amber);">resolved, first ask</span></div>
+        </div>
+        <div class="gap-caption">Aria Steward sits in the middle &mdash; querying systems, coordinating teams, keeping the subscriber informed. One owner, start to finish.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 10 — ORCHESTRATION ANIMATION -->
+<section class="slide s-dark" data-slide="10">
+  <div class="slide-content">
+    <div class="line fi d1"></div>
+    <span class="label fi d1">One Owner. Start to Finish.</span>
+    <h2 class="fi d2" style="margin-bottom:8px;">Steward in action &mdash; payment failure &amp; account lock</h2>
+    <div class="orch-animation fi d3" id="orchAnimation">
+      <!-- LEFT: Subscriber chat -->
+      <div class="orch-customer">
+        <div class="orch-customer-header">
+          <div style="width:6px;height:6px;border-radius:50%;background:var(--red)"></div>
+          Alex's Chat
+        </div>
+        <div class="orch-customer-body" id="orchChat"></div>
+        <div class="orch-calm-label">One conversation. Full resolution.</div>
+      </div>
+      <!-- CENTER: Aria hub -->
+      <div class="orch-hub-wrap">
+        <div class="orch-ring orch-ring-1"></div>
+        <div class="orch-ring orch-ring-2"></div>
+        <div class="orch-ring orch-ring-3"></div>
+        <div class="orch-hub-core" id="orchHub">
+          <span class="hub-name">Aria</span>
+          <span class="hub-mode">Steward</span>
+        </div>
+        <div class="data-particle left"  style="left:-40px;top:50%;animation:none;"></div>
+        <div class="data-particle left-2" style="left:-40px;top:50%;animation:none;"></div>
+        <div class="data-particle right-1" style="right:-40px;top:30%;animation:none;"></div>
+        <div class="data-particle right-2" style="right:-40px;top:50%;animation:none;"></div>
+        <div class="data-particle right-3" style="right:-40px;top:70%;animation:none;"></div>
+      </div>
+      <!-- RIGHT: System channels -->
+      <div class="orch-channels" id="orchChannels">
+        <div class="orch-channel" data-delay="0">
+          <div class="orch-channel-header">
+            <div class="orch-channel-badge system">&#x1F517; System</div>
+            <div class="orch-channel-who">Billing API</div>
+            <div class="orch-channel-status pending" id="ch-status-0">&mdash;</div>
+          </div>
+          <div class="orch-channel-preview" id="ch-preview-0"></div>
+        </div>
+        <div class="orch-channel" data-delay="200">
+          <div class="orch-channel-header">
+            <div class="orch-channel-badge payment">&#x1F4B3; Payment</div>
+            <div class="orch-channel-who">Payment Processor</div>
+            <div class="orch-channel-status pending" id="ch-status-1">&mdash;</div>
+          </div>
+          <div class="orch-channel-preview" id="ch-preview-1"></div>
+        </div>
+        <div class="orch-channel" data-delay="400">
+          <div class="orch-channel-header">
+            <div class="orch-channel-badge account">&#x2699;&#xFE0F; Account</div>
+            <div class="orch-channel-who">Account System</div>
+            <div class="orch-channel-status pending" id="ch-status-2">&mdash;</div>
+          </div>
+          <div class="orch-channel-preview" id="ch-preview-2"></div>
+        </div>
+        <div class="orch-channel" data-delay="600">
+          <div class="orch-channel-header">
+            <div class="orch-channel-badge chat">&#x1F4AC; Update</div>
+            <div class="orch-channel-who">Member Comms</div>
+            <div class="orch-channel-status pending" id="ch-status-3">&mdash;</div>
+          </div>
+          <div class="orch-channel-preview" id="ch-preview-3"></div>
+        </div>
+      </div>
+    </div>
+    <div class="dri-callout" id="driCallout">
+      1 subscriber frustrated. 3 systems queried. 0 handoffs. Resolved in 90 seconds.
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 11 — BRIDGE -->
+<section class="slide s-dark" data-slide="11">
+  <div class="slide-content">
+    <p class="narrative fi d1">What you just saw is <strong>Level 1.</strong></p>
+    <p class="narrative fi d2" style="margin-top:16px;color:rgba(255,255,255,0.75);">AI investigates, coordinates, and recommends. A human approves. But that's not where it ends.</p>
+    <p class="narrative fi d3" style="margin-top:24px;"><strong>How does Steward earn its way to full autonomy?</strong></p>
+  </div>
+</section>
+
+<!-- SLIDE 12 — PATH TO AUTONOMY -->
+<section class="slide s-dark" data-slide="12">
+  <div class="slide-content">
+    <div class="line fi d1"></div>
+    <span class="label fi d1">The Path to Autonomy</span>
+    <h2 class="fi d2">AI that earns its own autonomy</h2>
+    <div style="display:flex;align-items:flex-end;gap:clamp(16px,2.5vw,24px);margin-top:clamp(24px,4vw,40px);height:clamp(260px,42vh,380px);" class="fi d3">
+      <!-- Lv.0 -->
+      <div style="flex:1;height:40%;display:flex;flex-direction:column;">
+        <div style="flex:1;background:rgba(229,9,20,0.06);border-radius:12px 12px 0 0;"></div>
+        <div style="padding:clamp(12px,2vw,20px) 0 0;">
+          <span style="font-family:var(--font-display);font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;color:rgba(229,9,20,0.18);line-height:1;">Lv.0</span>
+          <div style="font-size:var(--body-size);font-weight:600;color:var(--white);margin-top:4px;">AI Handles Simple Tasks</div>
+          <div style="font-size:var(--tiny-size);color:var(--text-muted);margin-top:2px;">Billing FAQs, account status<br>Complex cases → human handoff</div>
+        </div>
+      </div>
+      <!-- Lv.1 -->
+      <div style="flex:1;height:68%;display:flex;flex-direction:column;">
+        <div style="flex:1;background:rgba(229,9,20,0.2);border-radius:12px 12px 0 0;"></div>
+        <div style="padding:clamp(12px,2vw,20px) 0 0;">
+          <span style="font-family:var(--font-display);font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;color:rgba(229,9,20,0.45);line-height:1;">Lv.1</span>
+          <div style="font-size:var(--body-size);font-weight:600;color:var(--white);margin-top:4px;">AI Recommends, Human Approves</div>
+          <div style="font-size:var(--tiny-size);color:var(--text-muted);margin-top:2px;">Steward investigates &amp; proposes<br>Human reviews every decision</div>
+        </div>
+      </div>
+      <!-- Lv.2 -->
+      <div style="flex:1;height:100%;display:flex;flex-direction:column;">
+        <div style="flex:1;background:var(--red);border-radius:12px 12px 0 0;"></div>
+        <div style="padding:clamp(12px,2vw,20px) 0 0;">
+          <span style="font-family:var(--font-display);font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;color:var(--red);line-height:1;">Lv.2</span>
+          <div style="font-size:var(--body-size);font-weight:600;color:var(--white);margin-top:4px;">Fully Autonomous</div>
+          <div style="font-size:var(--tiny-size);color:var(--text-muted);margin-top:2px;">Earned through 95%+ accuracy<br>Each use case earns it independently</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 13 — FLYWHEEL -->
+<section class="slide s-dark" data-slide="13">
+  <div class="slide-content">
+    <div class="line fi d1"></div>
+    <span class="label fi d1">One Platform</span>
+    <h2 class="fi d2">One agent. Shared memory. Continuous loop.</h2>
+    <div class="fi d3" style="position:relative;width:100%;max-width:700px;margin:clamp(20px,3vw,36px) auto 0;height:clamp(280px,42vh,380px);">
+      <!-- Center hub -->
+      <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:10;text-align:center;">
+        <div style="width:clamp(80px,12vw,100px);height:clamp(80px,12vw,100px);border-radius:50%;background:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto;box-shadow:0 0 0 4px rgba(229,9,20,0.2),0 0 0 16px rgba(229,9,20,0.06);">
+          <span style="font-family:var(--font-display);font-size:clamp(1rem,1.8vw,1.3rem);font-weight:600;color:var(--white);">Aria</span>
+          <span style="font-size:var(--label-size);color:rgba(255,255,255,0.75);">One Agent</span>
+        </div>
+        <div style="font-size:var(--tiny-size);color:rgba(255,255,255,0.5);margin-top:8px;">Shared Memory</div>
+      </div>
+      <!-- Top: Watching -->
+      <div style="position:absolute;left:50%;top:0;transform:translateX(-50%);text-align:center;">
+        <div style="background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:12px;padding:10px 20px;">
+          <div style="font-size:var(--small-size);font-weight:600;color:var(--white);">Watching</div>
+          <div style="font-size:var(--tiny-size);color:var(--text-muted);">Builds memory</div>
+        </div>
+      </div>
+      <!-- Right: Personalization -->
+      <div style="position:absolute;right:0;top:50%;transform:translateY(-50%);text-align:center;">
+        <div style="background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:12px;padding:10px 20px;">
+          <div style="font-size:var(--small-size);font-weight:600;color:var(--white);">Personalization</div>
+          <div style="font-size:var(--tiny-size);color:var(--text-muted);">Drives engagement</div>
+        </div>
+      </div>
+      <!-- Bottom: Resolution -->
+      <div style="position:absolute;left:50%;bottom:0;transform:translateX(-50%);text-align:center;">
+        <div style="background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:12px;padding:10px 20px;">
+          <div style="font-size:var(--small-size);font-weight:600;color:var(--white);">Resolution</div>
+          <div style="font-size:var(--tiny-size);color:var(--text-muted);">Builds trust</div>
+        </div>
+      </div>
+      <!-- Left: Renewal -->
+      <div style="position:absolute;left:0;top:50%;transform:translateY(-50%);text-align:center;">
+        <div style="background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:12px;padding:10px 20px;">
+          <div style="font-size:var(--small-size);font-weight:600;color:var(--white);">Renewal</div>
+          <div style="font-size:var(--tiny-size);color:var(--text-muted);">Drives loyalty</div>
+        </div>
+      </div>
+      <!-- SVG arcs -->
+      <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;" viewBox="0 0 700 380">
+        <path d="M 400 30 Q 560 30, 580 150" fill="none" stroke="rgba(229,9,20,0.25)" stroke-width="1.5" stroke-dasharray="6,4"/>
+        <path d="M 580 230 Q 560 350, 400 355" fill="none" stroke="rgba(229,9,20,0.25)" stroke-width="1.5" stroke-dasharray="6,4"/>
+        <path d="M 300 355 Q 140 350, 120 230" fill="none" stroke="rgba(229,9,20,0.25)" stroke-width="1.5" stroke-dasharray="6,4"/>
+        <path d="M 120 150 Q 140 30, 300 30"  fill="none" stroke="rgba(229,9,20,0.25)" stroke-width="1.5" stroke-dasharray="6,4"/>
+        <polygon points="578,150 572,140 585,145" fill="rgba(229,9,20,0.4)"/>
+        <polygon points="400,353 410,348 405,360" fill="rgba(229,9,20,0.4)"/>
+        <polygon points="122,230 128,240 115,235" fill="rgba(229,9,20,0.4)"/>
+        <polygon points="300,32 290,38 295,25"  fill="rgba(229,9,20,0.4)"/>
+      </svg>
+    </div>
+    <p class="fi d7" style="font-size:var(--small-size);color:rgba(255,255,255,0.55);text-align:center;margin-top:8px;">Watching builds memory. Memory powers personalization. When issues arise, the same memory powers resolution. Resolution builds trust. Trust drives renewal. The flywheel compounds.</p>
+  </div>
+</section>
+
+<!-- SLIDE 14 — ROADMAP -->
+<section class="slide s-dark" data-slide="14">
+  <div class="slide-content">
+    <div class="line fi d1"></div>
+    <span class="label fi d1">Implementation Roadmap</span>
+    <h2 class="fi d2">Two parallel tracks to the full experience</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.5vw,24px);margin-top:clamp(20px,3vw,32px);">
+      <!-- Track 1: FYC -->
+      <div class="fi d3" style="background:rgba(229,9,20,0.05);border:1px solid rgba(229,9,20,0.15);border-radius:16px;padding:clamp(16px,2vw,24px);">
+        <div style="font-size:var(--label-size);font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;display:flex;align-items:center;gap:8px;"><div style="width:10px;height:10px;border-radius:50%;background:var(--red);"></div>Aria &mdash; For You Conversations</div>
+        <div style="display:flex;align-items:flex-end;gap:2px;height:clamp(180px,28vh,260px);">
+          <div style="flex:1;height:45%;background:rgba(255,255,255,0.03);border:1px solid rgba(229,9,20,0.15);border-radius:4px;padding:clamp(10px,1.5vw,16px);display:flex;flex-direction:column;justify-content:flex-end;">
+            <span style="font-size:var(--label-size);font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:0.1em;">01</span>
+            <h3 style="color:var(--white);margin-top:4px;font-size:var(--small-size);">Quick Wins</h3>
+            <div style="width:20px;height:2px;background:var(--white);margin:5px 0;"></div>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:2px;">
+              <li style="font-size:var(--tiny-size);color:rgba(255,255,255,0.6);">- Continue watching nudge</li>
+              <li style="font-size:var(--tiny-size);color:rgba(255,255,255,0.6);">- New episode alerts</li>
+              <li style="font-size:var(--tiny-size);color:rgba(255,255,255,0.6);">- Renewal reminders</li>
+            </ul>
+          </div>
+          <div style="flex:1;height:70%;background:rgba(255,255,255,0.03);border:1px solid rgba(229,9,20,0.15);border-radius:4px;padding:clamp(10px,1.5vw,16px);display:flex;flex-direction:column;justify-content:flex-end;">
+            <span style="font-size:var(--label-size);font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:0.1em;">02</span>
+            <h3 style="color:var(--white);margin-top:4px;font-size:var(--small-size);">Strategic Bets</h3>
+            <div style="width:20px;height:2px;background:var(--white);margin:5px 0;"></div>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:2px;">
+              <li style="font-size:var(--tiny-size);color:rgba(255,255,255,0.6);">- Genre personalization</li>
+              <li style="font-size:var(--tiny-size);color:rgba(255,255,255,0.6);">- Household insights</li>
+              <li style="font-size:var(--tiny-size);color:rgba(255,255,255,0.6);">- Churn prevention</li>
+            </ul>
+          </div>
+          <div style="flex:1;height:100%;background:rgba(229,9,20,0.06);border:1px solid rgba(229,9,20,0.2);border-radius:4px;padding:clamp(10px,1.5vw,16px);display:flex;flex-direction:column;justify-content:flex-end;">
+            <span style="font-size:var(--label-size);font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:0.1em;">Ongoing</span>
+            <h3 style="color:var(--white);margin-top:4px;font-size:var(--small-size);">Memory Compounds</h3>
+            <div style="width:20px;height:2px;background:var(--red);margin:5px 0;"></div>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:2px;">
+              <li style="font-size:var(--tiny-size);color:rgba(255,255,255,0.6);">- Profile deepens</li>
+              <li style="font-size:var(--tiny-size);color:rgba(255,255,255,0.6);">- Engagement grows</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- Track 2: Steward -->
+      <div class="fi d4" style="background:rgba(255,186,46,0.04);border:1px solid rgba(255,186,46,0.12);border-radius:16px;padding:clamp(16px,2vw,24px);">
+        <div style="font-size:var(--label-size);font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;display:flex;align-items:center;gap:8px;"><div style="width:10px;height:10px;border-radius:50%;background:var(--amber);"></div>Subscriber Care (Steward)</div>
+        <div style="display:flex;align-items:flex-end;gap:2px;height:clamp(180px,28vh,260px);">
+          <div style="flex:1;height:45%;background:rgba(255,255,255,0.03);border:1px solid rgba(255,186,46,0.12);border-radius:4px;padding:clamp(10px,1.5vw,16px);display:flex;flex-direction:column;justify-content:flex-end;">
+            <span style="font-size:var(--label-size);font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:0.1em;">01</span>
+            <h3 style="color:var(--white);margin-top:4px;font-size:var(--small-size);">Launch Care</h3>
+            <div style="width:20px;height:2px;background:var(--white);margin:5px 0;"></div>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:2px;">
+              <li style="font-size:var(--tiny-size);color:rgba(255,255,255,0.6);">- Stand up support channel</li>
+              <li style="font-size:var(--tiny-size);color:rgba(255,255,255,0.6);">- AI handles simple</li>
+              <li style="font-size:var(--tiny-size);color:rgba(255,255,255,0.6);">- Baseline volume</li>
+            </ul>
+          </div>
+          <div style="flex:1;height:70%;background:rgba(255,255,255,0.03);border:1px solid rgba(255,186,46,0.12);border-radius:4px;padding:clamp(10px,1.5vw,16px);display:flex;flex-direction:column;justify-content:flex-end;">
+            <span style="font-size:var(--label-size);font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:0.1em;">02</span>
+            <h3 style="color:var(--white);margin-top:4px;font-size:var(--small-size);">Steward L1</h3>
+            <div style="width:20px;height:2px;background:var(--white);margin:5px 0;"></div>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:2px;">
+              <li style="font-size:var(--tiny-size);color:rgba(255,255,255,0.6);">- AI recommends</li>
+              <li style="font-size:var(--tiny-size);color:rgba(255,255,255,0.6);">- Human approves</li>
+              <li style="font-size:var(--tiny-size);color:rgba(255,255,255,0.6);">- Track accuracy</li>
+            </ul>
+          </div>
+          <div style="flex:1;height:100%;background:rgba(255,186,46,0.05);border:1px solid rgba(255,186,46,0.15);border-radius:4px;padding:clamp(10px,1.5vw,16px);display:flex;flex-direction:column;justify-content:flex-end;">
+            <span style="font-size:var(--label-size);font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:0.1em;">03</span>
+            <h3 style="color:var(--white);margin-top:4px;font-size:var(--small-size);">Steward L2</h3>
+            <div style="width:20px;height:2px;background:var(--amber);margin:5px 0;"></div>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:2px;">
+              <li style="font-size:var(--tiny-size);color:rgba(255,255,255,0.6);">- Fully autonomous</li>
+              <li style="font-size:var(--tiny-size);color:rgba(255,255,255,0.6);">- Proven cases E2E</li>
+              <li style="font-size:var(--tiny-size);color:rgba(255,255,255,0.6);">- Expand to Aria</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 15 — CLOSE -->
+<section class="slide s-dark" data-slide="15">
+  <div class="slide-content">
+    <span class="title-badge fi d1">Delight AI × Netflix</span>
+    <p class="narrative fi d2" style="margin-top:clamp(16px,3vh,28px);max-width:680px;">The subscriber who feels <strong>known</strong> doesn't cancel.<br>The subscriber who feels <strong>fought for</strong> becomes a loyalist.</p>
+    <p class="narrative fi d3" style="margin-top:16px;font-size:clamp(1.4rem,2.5vw,2rem);color:var(--red);"><strong>Let's build this together.</strong></p>
+    <div class="fi d4" style="margin-top:clamp(24px,4vh,48px);display:flex;align-items:center;gap:24px;">
+      <div style="width:40px;height:2px;background:var(--red);border-radius:2px;"></div>
+      <span style="font-size:var(--label-size);font-weight:600;text-transform:uppercase;letter-spacing:0.14em;color:var(--text-muted);">Delight AI &mdash; March 2026</span>
+    </div>
+  </div>
+</section>
+
+</div><!-- /presentation-wrap -->
+
+<script>
+/* ── Access Gate ── */
+(function(){
+  var g=document.getElementById('accessGate'),
+      w=document.getElementById('presentationWrap'),
+      i=document.getElementById('accessCode');
+  i.addEventListener('input',function(){
+    this.classList.remove('error');
+    if(this.value.toLowerCase()==='nflx'){
+      g.classList.add('hidden');
+      w.classList.add('unlocked');
+      new Deck();
+    }
+  });
+  i.addEventListener('keydown',function(e){
+    if(e.key==='Enter'&&this.value.toLowerCase()!=='nflx'){
+      this.classList.add('error');
+      this.value='';
+    }
+  });
+})();
+
+/* ── Deck controller ── */
+function Deck(){
+  var sl=document.querySelectorAll('.slide');
+  var t=sl.length, c=0;
+  var dots=[];
+
+  // Nav dots
+  var nd=document.getElementById('navDots');
+  sl.forEach(function(_,i){
+    var d=document.createElement('button');
+    d.className='nav-dot'+(i===0?' active':'');
+    d.addEventListener('click',function(){go(i);});
+    nd.appendChild(d);
+    dots.push(d);
+  });
+
+  // Intersection observer
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(x){
+      if(x.isIntersecting){
+        x.target.classList.add('visible');
+        var idx=parseInt(x.target.dataset.slide);
+        if(!isNaN(idx)){
+          c=idx;
+          ud();
+          up();
+          if(idx===10) startOrch();
+        }
+      }
+    });
+  },{threshold:0.35});
+  sl.forEach(function(s){obs.observe(s);});
+
+  // Keyboard
+  document.addEventListener('keydown',function(e){
+    if(['ArrowDown','ArrowRight',' '].includes(e.key)){e.preventDefault();go(Math.min(c+1,t-1));}
+    else if(['ArrowUp','ArrowLeft'].includes(e.key)){e.preventDefault();go(Math.max(c-1,0));}
+  });
+
+  function go(i){sl[i].scrollIntoView({behavior:'smooth'});c=i;ud();up();}
+  function ud(){dots.forEach(function(d,i){d.classList.toggle('active',i===c);});}
+  function up(){document.getElementById('progress').style.width=((c+1)/t)*100+'%';}
+}
+
+/* ── Orchestration Animation ── */
+var orchRunning=false;
+function startOrch(){
+  if(orchRunning)return;
+  orchRunning=true;
+
+  var chat=document.getElementById('orchChat');
+  var callout=document.getElementById('driCallout');
+  var previews=['ch-preview-0','ch-preview-1','ch-preview-2','ch-preview-3'];
+  var statuses=['ch-status-0','ch-status-1','ch-status-2','ch-status-3'];
+
+  chat.innerHTML='';
+  callout.classList.remove('visible');
+
+  function bubble(who,text,delay){
+    setTimeout(function(){
+      var wrap=document.createElement('div');
+      wrap.style.cssText='display:flex;flex-direction:column;gap:2px;align-items:'+(who==='member'?'flex-end':'flex-start')+';';
+      if(who==='aria'){
+        wrap.innerHTML='<div style="display:flex;align-items:center;gap:4px;"><div style="width:5px;height:5px;border-radius:50%;background:var(--red);"></div><span style="font-size:10px;color:var(--text-muted);font-weight:600;">Aria</span></div>';
+      }
+      var b=document.createElement('div');
+      b.style.cssText='border-radius:'+(who==='member'?'12px 12px 4px 12px':'12px 12px 12px 4px')+';padding:7px 10px;font-size:clamp(10px,0.9vw,12px);line-height:1.5;max-width:90%;'+(who==='member'?'background:rgba(229,9,20,0.2);color:#fff;align-self:flex-end;':'background:rgba(255,255,255,0.07);color:#fff;');
+      b.textContent=text;
+      wrap.appendChild(b);
+      chat.appendChild(wrap);
+      chat.scrollTop=chat.scrollHeight;
+    },delay);
+  }
+
+  function channel(idx,text,delay){
+    setTimeout(function(){
+      document.getElementById(previews[idx]).textContent=text;
+      var st=document.getElementById(statuses[idx]);
+      st.textContent='✓';
+      st.className='orch-channel-status ok';
+    },delay);
+  }
+
+  bubble('member','I was charged twice this month and now my account is suspended.',300);
+  bubble('aria','I see the issue. Pulling your billing history right now...',1100);
+  channel(0,'Querying charge history for account #A-8821...',1600);
+  channel(0,'Duplicate charge confirmed: Mar 10 & Mar 10. Δ $15.49.',2200);
+  bubble('aria','Confirmed — duplicate charge on March 10. Contacting payment processor.',2600);
+  channel(1,'Locating failed retry that triggered duplicate...',3000);
+  channel(1,'Root cause: retry loop on declined card. Refund initiated.',3600);
+  bubble('aria','Refund issued. Now restoring your account access.',4100);
+  channel(2,'Account status: suspended. Overriding to active...',4400);
+  channel(2,'Account restored. Streaming re-enabled.',5000);
+  channel(3,'Sending confirmation to alex@email.com...',5400);
+  channel(3,'Email sent: refund + account restored notice.',5900);
+  bubble('aria','All done! Your account is active and a $15.49 refund is on its way (3–5 days). Sorry for the trouble.',6200);
+  bubble('member','Wow — that was fast. Thank you!',7000);
+  setTimeout(function(){callout.classList.add('visible');},7800);
+}
+</script>
+</body>
+</html>
